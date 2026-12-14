@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt
+      - run: pip install -e .
+      - name: Run test suite
+        run: pytest -q
+      - name: Run the pipeline end to end
+        run: python -m hcp.cli run --claims 5000
+      - name: Show gate report
+        run: cat data/output/gate_report.json

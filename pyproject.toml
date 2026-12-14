@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hcp"
+version = "0.1.0"
+description = "Healthcare claims platform: PHI-safe batch ELT with an SCD2 member dimension"
+requires-python = ">=3.11"
+dependencies = ["pandas==2.2.3", "pyarrow==17.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
